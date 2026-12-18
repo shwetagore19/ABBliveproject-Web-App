@@ -4,6 +4,13 @@ Employee wellbeing app: peer support, personalised content, wellbeing tools and 
 React Native + Expo SDK 58 + TypeScript + Expo Router, with **Supabase** (Postgres, Auth, Storage) as the only backend.
 There is no mock or sample data: everything a person sees is stored in Supabase.
 
+## Live Deployments
+
+- **Employee Web App (Vercel):** <https://abbhelpmewebapp.vercel.app>
+- **Admin Console (Vercel):** <https://abb-help-me-admin-xi.vercel.app>
+
+> Credentials for employee, developer-team, and staff accounts are kept in local git-ignored files (`supabase/login_credentials.csv`, `supabase/seed_users.sql`, `supabase/seed_admin_users.sql`) and are never published to the repository.
+
 ## 1. Set up the backend (once)
 
 1. Create a project at <https://supabase.com>.
@@ -22,7 +29,7 @@ npx expo start -c          # scan the QR code with Expo Go (iPhone: use the Came
 Expo Go is enough: nothing in the app needs a custom native build, as long as your Expo Go version supports SDK 58. If the phone can't connect, use `npx expo start --tunnel`.
 
 ### Who can sign in
-Only Outlook / Hotmail / Live / MSN and `abb.com` addresses (`src/lib/emailPolicy.ts`). The same list is enforced in the database by `is_member()` in `setup.sql`, so it cannot be bypassed from the app. To change it, edit both places (a unit test fails if they drift apart).
+Only Gmail, Outlook, Hotmail, Live, and MSN addresses (`src/lib/emailPolicy.ts`). The same list is enforced in the database by `is_member()` in `setup.sql`, so it cannot be bypassed from the app. To change it, edit both places (a unit test fails if they drift apart).
 
 ### Content you manage in the Supabase dashboard
 - `resources`: edit titles, add real phone / link / email, tick `verified` and set `reviewed_at` and `source` (`ABB` or `External`) once ABB approves. They are shown with their review date and source.
