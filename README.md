@@ -97,3 +97,4 @@ npx expo-doctor     # dependency health
 - The ABB logo (`assets/images/abb-logo.svg`) is traced from a reference image; replace it with the official asset before release. Cappy has no dedicated image for the `happy` and `glasses` poses, so they reuse the excited and glasses renders.
 - Resource text is general guidance until ABB approves content and contacts (nothing is invented: contact fields stay empty and are marked unverified).
 - Professional help in chat is a pointer to the EAP resource; there is no live professional connection.
+
